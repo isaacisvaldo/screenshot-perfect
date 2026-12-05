@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep public and console screens in TanStack file-based routes; share the console shell and domain presentation through reusable feature modules so the frontend remains separable from the future Keyora API.
