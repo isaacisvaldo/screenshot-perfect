@@ -10,33 +10,242 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppAccessRouteImport } from './routes/app.access'
+import { Route as AppAuditRouteImport } from './routes/app.audit'
+import { Route as AppCliRouteImport } from './routes/app.cli'
+import { Route as AppEnvironmentsRouteImport } from './routes/app.environments'
+import { Route as AppIdentitiesRouteImport } from './routes/app.identities'
+import { Route as AppIntegrationsRouteImport } from './routes/app.integrations'
+import { Route as AppKeysRouteImport } from './routes/app.keys'
+import { Route as AppOrganizationsRouteImport } from './routes/app.organizations'
+import { Route as AppProjectsRouteImport } from './routes/app.projects'
+import { Route as AppRequestsRouteImport } from './routes/app.requests'
+import { Route as AppSecretsRouteImport } from './routes/app.secrets'
+import { Route as AppSecurityRouteImport } from './routes/app.security'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAccessRoute = AppAccessRouteImport.update({
+  id: '/access',
+  path: '/access',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuditRoute = AppAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCliRoute = AppCliRouteImport.update({
+  id: '/cli',
+  path: '/cli',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppEnvironmentsRoute = AppEnvironmentsRouteImport.update({
+  id: '/environments',
+  path: '/environments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIdentitiesRoute = AppIdentitiesRouteImport.update({
+  id: '/identities',
+  path: '/identities',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppIntegrationsRoute = AppIntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppKeysRoute = AppKeysRouteImport.update({
+  id: '/keys',
+  path: '/keys',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOrganizationsRoute = AppOrganizationsRouteImport.update({
+  id: '/organizations',
+  path: '/organizations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProjectsRoute = AppProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRequestsRoute = AppRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSecretsRoute = AppSecretsRouteImport.update({
+  id: '/secrets',
+  path: '/secrets',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSecurityRoute = AppSecurityRouteImport.update({
+  id: '/security',
+  path: '/security',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/access': typeof AppAccessRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/cli': typeof AppCliRoute
+  '/app/environments': typeof AppEnvironmentsRoute
+  '/app/identities': typeof AppIdentitiesRoute
+  '/app/integrations': typeof AppIntegrationsRoute
+  '/app/keys': typeof AppKeysRoute
+  '/app/organizations': typeof AppOrganizationsRoute
+  '/app/projects': typeof AppProjectsRoute
+  '/app/requests': typeof AppRequestsRoute
+  '/app/secrets': typeof AppSecretsRoute
+  '/app/security': typeof AppSecurityRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/': typeof AppIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/access': typeof AppAccessRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/cli': typeof AppCliRoute
+  '/app/environments': typeof AppEnvironmentsRoute
+  '/app/identities': typeof AppIdentitiesRoute
+  '/app/integrations': typeof AppIntegrationsRoute
+  '/app/keys': typeof AppKeysRoute
+  '/app/organizations': typeof AppOrganizationsRoute
+  '/app/projects': typeof AppProjectsRoute
+  '/app/requests': typeof AppRequestsRoute
+  '/app/secrets': typeof AppSecretsRoute
+  '/app/security': typeof AppSecurityRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app': typeof AppIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/app/access': typeof AppAccessRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/cli': typeof AppCliRoute
+  '/app/environments': typeof AppEnvironmentsRoute
+  '/app/identities': typeof AppIdentitiesRoute
+  '/app/integrations': typeof AppIntegrationsRoute
+  '/app/keys': typeof AppKeysRoute
+  '/app/organizations': typeof AppOrganizationsRoute
+  '/app/projects': typeof AppProjectsRoute
+  '/app/requests': typeof AppRequestsRoute
+  '/app/secrets': typeof AppSecretsRoute
+  '/app/security': typeof AppSecurityRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/': typeof AppIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/access'
+    | '/app/audit'
+    | '/app/cli'
+    | '/app/environments'
+    | '/app/identities'
+    | '/app/integrations'
+    | '/app/keys'
+    | '/app/organizations'
+    | '/app/projects'
+    | '/app/requests'
+    | '/app/secrets'
+    | '/app/security'
+    | '/app/settings'
+    | '/app/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/register'
+    | '/app/access'
+    | '/app/audit'
+    | '/app/cli'
+    | '/app/environments'
+    | '/app/identities'
+    | '/app/integrations'
+    | '/app/keys'
+    | '/app/organizations'
+    | '/app/projects'
+    | '/app/requests'
+    | '/app/secrets'
+    | '/app/security'
+    | '/app/settings'
+    | '/app'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/login'
+    | '/register'
+    | '/app/access'
+    | '/app/audit'
+    | '/app/cli'
+    | '/app/environments'
+    | '/app/identities'
+    | '/app/integrations'
+    | '/app/keys'
+    | '/app/organizations'
+    | '/app/projects'
+    | '/app/requests'
+    | '/app/secrets'
+    | '/app/security'
+    | '/app/settings'
+    | '/app/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +257,169 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/access': {
+      id: '/app/access'
+      path: '/access'
+      fullPath: '/app/access'
+      preLoaderRoute: typeof AppAccessRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/audit': {
+      id: '/app/audit'
+      path: '/audit'
+      fullPath: '/app/audit'
+      preLoaderRoute: typeof AppAuditRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/cli': {
+      id: '/app/cli'
+      path: '/cli'
+      fullPath: '/app/cli'
+      preLoaderRoute: typeof AppCliRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/environments': {
+      id: '/app/environments'
+      path: '/environments'
+      fullPath: '/app/environments'
+      preLoaderRoute: typeof AppEnvironmentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/identities': {
+      id: '/app/identities'
+      path: '/identities'
+      fullPath: '/app/identities'
+      preLoaderRoute: typeof AppIdentitiesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/integrations': {
+      id: '/app/integrations'
+      path: '/integrations'
+      fullPath: '/app/integrations'
+      preLoaderRoute: typeof AppIntegrationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/keys': {
+      id: '/app/keys'
+      path: '/keys'
+      fullPath: '/app/keys'
+      preLoaderRoute: typeof AppKeysRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/organizations': {
+      id: '/app/organizations'
+      path: '/organizations'
+      fullPath: '/app/organizations'
+      preLoaderRoute: typeof AppOrganizationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/projects': {
+      id: '/app/projects'
+      path: '/projects'
+      fullPath: '/app/projects'
+      preLoaderRoute: typeof AppProjectsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/requests': {
+      id: '/app/requests'
+      path: '/requests'
+      fullPath: '/app/requests'
+      preLoaderRoute: typeof AppRequestsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/secrets': {
+      id: '/app/secrets'
+      path: '/secrets'
+      fullPath: '/app/secrets'
+      preLoaderRoute: typeof AppSecretsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/security': {
+      id: '/app/security'
+      path: '/security'
+      fullPath: '/app/security'
+      preLoaderRoute: typeof AppSecurityRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppAccessRoute: typeof AppAccessRoute
+  AppAuditRoute: typeof AppAuditRoute
+  AppCliRoute: typeof AppCliRoute
+  AppEnvironmentsRoute: typeof AppEnvironmentsRoute
+  AppIdentitiesRoute: typeof AppIdentitiesRoute
+  AppIntegrationsRoute: typeof AppIntegrationsRoute
+  AppKeysRoute: typeof AppKeysRoute
+  AppOrganizationsRoute: typeof AppOrganizationsRoute
+  AppProjectsRoute: typeof AppProjectsRoute
+  AppRequestsRoute: typeof AppRequestsRoute
+  AppSecretsRoute: typeof AppSecretsRoute
+  AppSecurityRoute: typeof AppSecurityRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppIndexRoute: typeof AppIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppAccessRoute: AppAccessRoute,
+  AppAuditRoute: AppAuditRoute,
+  AppCliRoute: AppCliRoute,
+  AppEnvironmentsRoute: AppEnvironmentsRoute,
+  AppIdentitiesRoute: AppIdentitiesRoute,
+  AppIntegrationsRoute: AppIntegrationsRoute,
+  AppKeysRoute: AppKeysRoute,
+  AppOrganizationsRoute: AppOrganizationsRoute,
+  AppProjectsRoute: AppProjectsRoute,
+  AppRequestsRoute: AppRequestsRoute,
+  AppSecretsRoute: AppSecretsRoute,
+  AppSecurityRoute: AppSecurityRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppIndexRoute: AppIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

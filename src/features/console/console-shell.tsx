@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
   ChevronDown,
@@ -124,7 +124,7 @@ export function ConsoleShell() {
         <div className="flex min-h-8 items-center gap-2 border-b border-border bg-warning/5 px-4 py-1.5 text-[11px] text-warning md:px-7">
           <span className="size-1.5 rounded-full bg-warning" /> Modo demonstração — dados fictícios; sem API, autenticação ou persistência.
         </div>
-        <main className="mx-auto w-full max-w-[1500px] px-4 py-7 md:px-7 md:py-9"><OutletContent /></main>
+        <main className="mx-auto w-full max-w-[1500px] px-4 py-7 md:px-7 md:py-9"><Outlet /></main>
       </div>
 
       <Dialog open={commandOpen} onOpenChange={setCommandOpen}>
@@ -139,15 +139,3 @@ export function ConsoleShell() {
     </div>
   );
 }
-
-function OutletContent() {
-  // The route outlet is kept in a tiny child to make the shared shell layout explicit.
-  const { Outlet } = requireRouterOutlet();
-  return <Outlet />;
-}
-
-function requireRouterOutlet() {
-  return { Outlet: RouterOutlet };
-}
-
-import { Outlet as RouterOutlet } from "@tanstack/react-router";
