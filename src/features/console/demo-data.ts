@@ -53,7 +53,7 @@ export const navGroups: { label: string; items: NavItem[] }[] = [
     ],
   },
   {
-    label: "Security",
+    label: "Segurança",
     items: [
       { label: "Segredos", path: "/app/secrets", icon: LockKeyhole },
       { label: "Chaves", path: "/app/keys", icon: KeyRound },
@@ -65,7 +65,7 @@ export const navGroups: { label: string; items: NavItem[] }[] = [
     ],
   },
   {
-    label: "Resources",
+    label: "Recursos",
     items: [
       { label: "Integrações", path: "/app/integrations", icon: Network },
       { label: "Keyora CLI", path: "/app/cli", icon: Command },
@@ -116,12 +116,12 @@ export const projects = [
 ];
 
 export const demoSecrets = [
-  { id: "s-1", name: "DATABASE_URL", type: "Database credential", environment: "PRD", project: "auth-service", updated: "há 8 min", owner: "M. Santos", value: "demo://database-not-a-credential" },
-  { id: "s-2", name: "STRIPE_API_KEY", type: "API key", environment: "DEV", project: "payment-service", updated: "há 1 h", owner: "A. Costa", value: "demo_key_not_valid_123456" },
-  { id: "s-3", name: "JWT_SIGNING_KEY", type: "Private key", environment: "STAGING", project: "auth-service", updated: "ontem", owner: "R. Lima", value: "demo-signing-material-not-real" },
-  { id: "s-4", name: "SMTP_PASSWORD", type: "Password", environment: "PRD", project: "notification-service", updated: "há 2 dias", owner: "J. Duarte", value: "not-a-real-password-demo" },
-  { id: "s-5", name: "REDIS_URL", type: "Environment variable", environment: "DEV", project: "finance-service", updated: "há 3 dias", owner: "C. Rocha", value: "redis://example.invalid:6379" },
-  { id: "s-6", name: "SENTRY_DSN", type: "Generic secret", environment: "HML", project: "inventory-service", updated: "há 5 dias", owner: "M. Santos", value: "https://example.invalid/demo-dsn" },
+  { id: "s-1", name: "DATABASE_URL", type: "Credencial de base de dados", environment: "PRD", project: "auth-service", updated: "há 8 min", owner: "M. Santos" },
+  { id: "s-2", name: "STRIPE_API_KEY", type: "Chave API", environment: "DEV", project: "payment-service", updated: "há 1 h", owner: "A. Costa" },
+  { id: "s-3", name: "JWT_SIGNING_KEY", type: "Chave privada", environment: "STAGING", project: "auth-service", updated: "ontem", owner: "R. Lima" },
+  { id: "s-4", name: "SMTP_PASSWORD", type: "Palavra-passe", environment: "PRD", project: "notification-service", updated: "há 2 dias", owner: "J. Duarte" },
+  { id: "s-5", name: "REDIS_URL", type: "Variável de ambiente", environment: "DEV", project: "finance-service", updated: "há 3 dias", owner: "C. Rocha" },
+  { id: "s-6", name: "SENTRY_DSN", type: "Segredo genérico", environment: "HML", project: "inventory-service", updated: "há 5 dias", owner: "M. Santos" },
 ];
 
 export const environmentDiff = [
@@ -148,6 +148,7 @@ export const auditEvents = [
 export const permissionMatrix = [
   { role: "PLATFORM_ADMIN", metadata: "Total", reveal: "Total", edit: "Total", keys: "Total", audit: "Total" },
   { role: "ORGANIZATION_OWNER", metadata: "Total", reveal: "Concedido", edit: "Total", keys: "Total", audit: "Total" },
+  { role: "ORGANIZATION_ADMIN", metadata: "Total", reveal: "Aprovado", edit: "Organização", keys: "Organização", audit: "Organização" },
   { role: "SECURITY_ADMIN", metadata: "Total", reveal: "Aprovado", edit: "Limitado", keys: "Total", audit: "Total" },
   { role: "PROJECT_ADMIN", metadata: "Projecto", reveal: "Concedido", edit: "Projecto", keys: "Projecto", audit: "Projecto" },
   { role: "DEVOPS", metadata: "Projecto", reveal: "Ambiente", edit: "Projecto", keys: "Leitura", audit: "Limitado" },
