@@ -166,18 +166,331 @@
   }
 }
 
-.landing-grid {
-  background-image: linear-gradient(to right, color-mix(in oklab, var(--border) 32%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in oklab, var(--border) 32%, transparent) 1px, transparent 1px);
+.landing-grid::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(to right, var(--portal-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--portal-grid-line) 1px, transparent 1px);
   background-size: 44px 44px;
-  mask-image: linear-gradient(to bottom, black, transparent 80%);
+  mask-image: radial-gradient(ellipse at 66% 26%, black, transparent 78%);
+  --portal-grid-line: color-mix(in oklab, var(--border) 46%, transparent);
+}
+
+.portal-preview-halo {
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse,
+    color-mix(in oklab, var(--primary) 18%, transparent),
+    transparent 70%
+  );
+}
+
+.portal-preview {
+  border-top-color: color-mix(in oklab, var(--primary) 42%, var(--border));
+}
+
+.portal-demo-switch[aria-pressed="true"] {
+  color: var(--primary);
+  background: color-mix(in oklab, var(--primary) 13%, var(--card));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--primary) 33%, var(--border));
+}
+
+.console-nav-link::before {
+  position: absolute;
+  inset-block: 0.55rem;
+  inset-inline-start: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--sidebar-primary);
+  content: "";
+  opacity: 0;
+  scale: 1 0.4;
+}
+
+.console-nav-link[aria-current="page"]::before {
+  opacity: 1;
+  scale: 1;
+}
+
+.console-mobile-overlay {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.console-mobile-drawer {
+  transform: translateX(-100%);
+  visibility: hidden;
+}
+
+.console-mobile-overlay[data-open="true"],
+.console-mobile-drawer[data-open="true"] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --keyora-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .keyora-enter {
+    animation: keyora-enter 320ms var(--keyora-ease-out) backwards;
+  }
+
+  .portal-hero-copy > *,
+  .portal-hero-preview {
+    animation: keyora-enter 720ms var(--keyora-ease-out) backwards;
+    --keyora-enter-offset: 1rem;
+  }
+
+  .portal-hero-copy > :nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .portal-hero-copy > :nth-child(3) {
+    animation-delay: 145ms;
+  }
+  .portal-hero-copy > :nth-child(4) {
+    animation-delay: 205ms;
+  }
+  .portal-hero-copy > :nth-child(5) {
+    animation-delay: 270ms;
+  }
+  .portal-hero-copy > :nth-child(6) {
+    animation-delay: 335ms;
+  }
+  .portal-hero-preview {
+    animation-delay: 155ms;
+    --keyora-enter-offset: 1.5rem;
+  }
+
+  .portal-preview-halo {
+    animation: keyora-halo 3.6s ease-out 500ms both;
+  }
+
+  .portal-preview::after {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 30%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary) 60%, transparent);
+    content: "";
+    pointer-events: none;
+    animation: keyora-sweep 2.8s ease-in-out 600ms both;
+  }
+
+  .portal-status-dot {
+    animation: keyora-signal 1.25s ease-out 600ms 2;
+  }
+
+  .portal-demo-rows > li {
+    animation: keyora-enter 440ms var(--keyora-ease-out) backwards;
+  }
+
+  .portal-demo-rows > li:nth-child(2) {
+    animation-delay: 45ms;
+  }
+  .portal-demo-rows > li:nth-child(3) {
+    animation-delay: 90ms;
+  }
+
+  .keyora-button,
+  .portal-demo-switch {
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      box-shadow 180ms ease-out,
+      transform 180ms var(--keyora-ease-out);
+  }
+
+  .keyora-button:enabled:active,
+  a.keyora-button:not([aria-disabled="true"]):active,
+  .portal-demo-switch:active {
+    transform: scale(0.97);
+  }
+
+  .portal-cta svg,
+  .portal-feature-icon {
+    transition:
+      transform 280ms var(--keyora-ease-out),
+      box-shadow 220ms ease-out;
+  }
+
+  .portal-cta:is(:hover, :focus-visible) svg {
+    transform: translateX(4px);
+  }
+
+  .portal-feature:hover .portal-feature-icon {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px color-mix(in oklab, var(--primary) 14%, transparent);
+  }
+
+  .console-nav-link::before {
+    transition:
+      opacity 160ms ease-out,
+      scale 200ms var(--keyora-ease-out);
+  }
+
+  .console-desktop-sidebar {
+    transition: width 240ms var(--keyora-ease-out);
+  }
+
+  .console-mobile-overlay {
+    transition:
+      opacity 210ms ease-out,
+      visibility 210ms;
+  }
+
+  .console-mobile-drawer {
+    transition:
+      transform 270ms var(--keyora-ease-out),
+      visibility 270ms;
+  }
+
+  .console-metric {
+    animation: keyora-enter 340ms var(--keyora-ease-out) backwards;
+    animation-delay: calc(var(--keyora-metric-column, 0) * 35ms);
+  }
+
+  .console-metric:nth-child(4n + 2) {
+    --keyora-metric-column: 1;
+  }
+  .console-metric:nth-child(4n + 3) {
+    --keyora-metric-column: 2;
+  }
+  .console-metric:nth-child(4n + 4) {
+    --keyora-metric-column: 3;
+  }
+
+  .keyora-skeleton {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .keyora-skeleton::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent,
+      color-mix(in oklab, var(--primary) 12%, transparent),
+      transparent
+    );
+    content: "";
+    animation: keyora-loading 1.4s ease-in-out infinite;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .portal-reveal {
+      animation: keyora-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    .portal-terminal-lines > * {
+      animation: keyora-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 16%;
+    }
+  }
+}
+
+@keyframes keyora-enter {
+  from {
+    opacity: 0;
+    translate: 0 var(--keyora-enter-offset, 0.45rem);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes keyora-reveal {
+  from {
+    opacity: 0.46;
+    translate: 0 1.25rem;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes keyora-halo {
+  0% {
+    opacity: 0.28;
+    scale: 0.94;
+  }
+  42% {
+    opacity: 1;
+    scale: 1.08;
+  }
+  100% {
+    opacity: 0.65;
+    scale: 1;
+  }
+}
+
+@keyframes keyora-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  30% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(340%);
+  }
+}
+
+@keyframes keyora-signal {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 48%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+
+@keyframes keyora-loading {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: translateX(105%);
+  }
 }
 
 .keyora-wordmark {
-  font-feature-settings: "ss01" on, "cv11" on;
+  font-feature-settings:
+    "ss01" on,
+    "cv11" on;
 }
 
 .code-sheen {
-  background: linear-gradient(90deg, var(--color-primary), color-mix(in oklab, var(--color-primary) 40%, var(--color-foreground)));
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    color-mix(in oklab, var(--color-primary) 40%, var(--color-foreground))
+  );
   background-clip: text;
   color: transparent;
 }
@@ -191,4 +504,8 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* Multiline sensitive fields keep values masked during entry. */
+.keyora-sensitive-input {
+  -webkit-text-security: disc;
 }
